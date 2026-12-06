@@ -24,7 +24,7 @@ local AuraFilters = Quartz3:NewModule(MODNAME)
 
 ----------------------------
 -- Upvalues
--- GLOBALS: C_Spell C_Traits C_ClassTalents UNKNOWN CopyTable GetCursorInfo ClearCursor
+-- GLOBALS: C_Spell UNKNOWN CopyTable GetCursorInfo ClearCursor
 -- GLOBALS: hooksecurefunc ChatEdit_GetActiveWindow GetCurrentKeyBoardFocus strtrim
 local pairs, ipairs, tonumber, tostring, type, next = pairs, ipairs, tonumber, tostring, type, next
 local format, tinsert, tremove, sort = string.format, table.insert, table.remove, table.sort
@@ -168,20 +168,6 @@ local function resolveSpellInput(value)
 	local spellID = tonumber(value)
 	if not spellID then
 		spellID = tonumber(value:match("|Hspell:(%d+)") or "")
-	end
-	if not spellID then
-		local entryID = tonumber(value:match("|Htalent:(%d+)") or "")
-		if entryID and C_Traits and C_ClassTalents and C_ClassTalents.GetActiveConfigID then
-			local configID = C_ClassTalents.GetActiveConfigID()
-			if configID then
-				local ok, entry = pcall(C_Traits.GetEntryInfo, configID, entryID)
-				local definitionID = ok and entry and entry.definitionID
-				if definitionID then
-					local okDef, definition = pcall(C_Traits.GetDefinitionInfo, definitionID)
-					spellID = okDef and definition and definition.spellID or nil
-				end
-			end
-		end
 	end
 	if not spellID then
 		local spellInfo = C_Spell.GetSpellInfo(value)

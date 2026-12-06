@@ -988,11 +988,6 @@ do
 		return db.hidetimetext
 	end
 
-	local function hidecasttimeprecision(info)
-		local db = getBar(info).config
-		return db.hidetimetext or db.hidecasttime
-	end
-
 	local function hidenametextoptions(info)
 		local db = getBar(info).config
 		return db.hidenametext
