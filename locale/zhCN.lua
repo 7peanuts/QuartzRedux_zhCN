@@ -389,7 +389,6 @@ L["Spell Name X Offset"] = "法术名称水平偏移"
 L["Spell Name Y Offset"] = "法术名称垂直偏移"
 L["Spell on Target"] = "目标身上的法术"
 L["Spell Text"] = "法术文本"
-L["Spell used to test the range to friendly targets, for your current class only. Leave empty to use the class default."] = true
 L["Spell used to test the range to friendly targets, for your current class only. Leave empty to use the class default."] = "仅用于当前职业，对友方目标施法时，检测其距离的法术。留空则使用该职业默认法术。"
 L["Spell used to test the range to hostile targets, for your current class only. Leave empty to use the class default."] = "仅用于当前职业，对敌方目标施法时，检测其距离的法术。留空则使用该职业默认法术。"
 L["Stop Timer"] = "停止计时器"
